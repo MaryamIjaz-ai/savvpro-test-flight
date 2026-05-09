@@ -1,0 +1,81 @@
+
+
+
+C:\Users\HP\savvpro-test-flight\backend>python -m pytest ../tests/test_api.py -v
+================================================= test session starts =================================================
+platform win32 -- Python 3.10.10, pytest-8.2.0, pluggy-1.6.0 -- C:\Program Files\Python310\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\HP\savvpro-test-flight
+plugins: anyio-4.9.0, langsmith-0.4.15
+collected 27 items
+
+..\tests\test_api.py::TestFlightListing::test_list_all_flights_returns_200 PASSED                                [  3%]
+..\tests\test_api.py::TestFlightListing::test_flight_contains_required_fields PASSED                             [  7%]
+..\tests\test_api.py::TestFlightListing::test_get_single_flight PASSED                                           [ 11%]
+..\tests\test_api.py::TestFlightListing::test_get_nonexistent_flight_returns_404 PASSED                          [ 14%]
+..\tests\test_api.py::TestFlightSearch::test_search_by_origin PASSED                                             [ 18%]
+..\tests\test_api.py::TestFlightSearch::test_search_by_destination PASSED                                        [ 22%]
+..\tests\test_api.py::TestFlightSearch::test_search_no_results_returns_404 PASSED                                [ 25%]
+..\tests\test_api.py::TestFlightSearch::test_search_case_insensitive PASSED                                      [ 29%]
+..\tests\test_api.py::TestFlightSearch::test_search_partial_match PASSED                                         [ 33%]
+..\tests\test_api.py::TestBookingCreation::test_successful_booking PASSED                                        [ 37%]
+..\tests\test_api.py::TestBookingCreation::test_booking_reference_is_unique PASSED                               [ 40%]
+..\tests\test_api.py::TestBookingCreation::test_reduces_available_seats PASSED                                   [ 44%]
+..\tests\test_api.py::TestBookingCreation::test_overbooking_prevention PASSED                                    [ 48%]
+..\tests\test_api.py::TestBookingCreation::test_last_seat_can_be_booked PASSED                                   [ 51%]
+..\tests\test_api.py::TestBookingCreation::test_duplicate_seat_rejected PASSED                                   [ 55%]
+..\tests\test_api.py::TestBookingCreation::test_duplicate_passport_same_flight_rejected PASSED                   [ 59%]
+..\tests\test_api.py::TestBookingCreation::test_single_word_name_rejected PASSED                                 [ 62%]
+..\tests\test_api.py::TestBookingCreation::test_invalid_seat_format_rejected PASSED                              [ 66%]
+..\tests\test_api.py::TestBookingCreation::test_nonexistent_flight_booking_returns_404 PASSED                    [ 70%]
+..\tests\test_api.py::TestViewBookings::test_find_booking_by_passenger_name PASSED                               [ 74%]
+..\tests\test_api.py::TestViewBookings::test_find_booking_by_reference PASSED                                    [ 77%]
+..\tests\test_api.py::TestViewBookings::test_no_params_returns_400 PASSED                                        [ 81%]
+..\tests\test_api.py::TestViewBookings::test_unknown_name_returns_404 PASSED                                     [ 85%]
+..\tests\test_api.py::TestCancellation::test_successful_cancellation PASSED                                      [ 88%]
+..\tests\test_api.py::TestCancellation::test_cancellation_restores_seat PASSED                                   [ 92%]
+..\tests\test_api.py::TestCancellation::test_double_cancellation_rejected PASSED                                 [ 96%]
+..\tests\test_api.py::TestCancellation::test_cancel_nonexistent_returns_404 PASSED                               [100%]
+
+================================================== warnings summary ===================================================
+database.py:10
+  C:\Users\HP\savvpro-test-flight\backend\database.py:10: MovedIn20Warning: The ``declarative_base()`` function is now available as sqlalchemy.orm.declarative_base(). (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    Base = declarative_base()
+
+..\..\AppData\Roaming\Python\Python310\site-packages\pydantic\_internal\_config.py:284
+..\..\AppData\Roaming\Python\Python310\site-packages\pydantic\_internal\_config.py:284
+  C:\Users\HP\AppData\Roaming\Python\Python310\site-packages\pydantic\_internal\_config.py:284: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.7/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+schemas.py:31
+  C:\Users\HP\savvpro-test-flight\backend\schemas.py:31: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.7/migration/
+    @validator("passenger_name")
+
+schemas.py:37
+  C:\Users\HP\savvpro-test-flight\backend\schemas.py:37: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.7/migration/
+    @validator("passport_number")
+
+schemas.py:43
+  C:\Users\HP\savvpro-test-flight\backend\schemas.py:43: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.7/migration/
+    @validator("seat_number")
+
+main.py:22
+  C:\Users\HP\savvpro-test-flight\backend\main.py:22: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    @app.on_event("startup")
+
+..\..\AppData\Roaming\Python\Python310\site-packages\fastapi\applications.py:4495
+  C:\Users\HP\AppData\Roaming\Python\Python310\site-packages\fastapi\applications.py:4495: DeprecationWarning:
+          on_event is deprecated, use lifespan event handlers instead.
+
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+
+    return self.router.on_event(event_type)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================================== 27 passed, 8 warnings in 3.17s ============================================
